@@ -2,9 +2,9 @@ import createBase from "@concertypin/config/oxlint";
 import createFrontendOxlintConfig from "@concertypin/config/oxlint/frontend";
 import { type OxlintConfig, defineConfig } from "oxlint";
 
-const frontend = createFrontendOxlintConfig({
-    tailwind: { entryPoint: "src/style.css" },
-});
+// Tailwind classes are linted by ESLint (eslint-plugin-better-tailwindcss):
+// oxlint sees only the <script> blocks of .svelte files, not their markup.
+const frontend = createFrontendOxlintConfig({});
 
 // Annotate with the exported `OxlintConfig` type: the inferred type would reference
 // oxlint's unexported `OxlintPluginSettings`, which breaks declaration emit (TS4082).
