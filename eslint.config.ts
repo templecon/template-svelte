@@ -2,6 +2,7 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 
 import js from "@eslint/js";
+import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
@@ -15,6 +16,19 @@ const isCI = process.env.CI ? true : false;
 export default defineConfig([
     {
         ignores: ["dist/", "node_modules/", "*.config.*", "coverage/"],
+    },
+    {
+        // Tailwind lives here rather than in oxlint, which cannot read Svelte markup.
+        files: ["**/*.svelte", "**/*.svelte.ts"],
+        extends: [betterTailwindcss.configs.recommended],
+        settings: {
+            "better-tailwindcss": { entryPoint: "src/style.css" },
+        },
+        rules: {
+            // oxfmt already sorts classes and owns line wrapping.
+            "better-tailwindcss/enforce-consistent-class-order": "off",
+            "better-tailwindcss/enforce-consistent-line-wrapping": "off",
+        },
     },
     {
         files: ["**/*.svelte", "**/*.svelte.ts"],

@@ -15,6 +15,7 @@ viewing is unsupported.
 Install dependencies with `pnpm install`. To update dependencies after creating
 a project, run `pnpm up --latest`, review the manifest and lockfile changes,
 then run `pnpm run check && pnpm build` before committing them.
+`pnpm up --latest` skips the packages under `update.ignoreDeps` in `pnpm-workspace.yaml`; the comment next to each says why it is held and what unblocks it.
 
 ## Commands
 
