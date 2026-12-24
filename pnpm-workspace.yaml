@@ -5,3 +5,8 @@ minimumReleaseAgeExclude:
   - "@concertypin/*"
 # Preserve the publishing trust level across releases.
 trustPolicy: no-downgrade
+# Held back on purpose; `pnpm up --latest` skips these.
+update:
+  ignoreDeps:
+    # typescript-eslint supports TypeScript below 6.1 only.
+    - typescript
