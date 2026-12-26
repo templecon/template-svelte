@@ -15,7 +15,14 @@ const isCI = process.env.CI ? true : false;
 
 export default defineConfig([
     {
-        ignores: ["dist/", "node_modules/", "*.config.*", "coverage/"],
+        ignores: [
+            "dist/",
+            "node_modules/",
+            "*.config.*",
+            "coverage/",
+            // Broken on purpose; `lint:canary` lints these.
+            "tests/lint-canary/",
+        ],
     },
     {
         // Tailwind lives here rather than in oxlint, which cannot read Svelte markup.
