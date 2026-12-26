@@ -10,7 +10,8 @@
         "./*.mjs",
         // dotfiles
         "./.simple-git-hooks.mjs",
-        "./scripts/check-branch-name.ts"
+        "./scripts/check-branch-name.ts",
+        "./scripts/lint-canary.ts"
     ],
     "extends": "./tsconfig.base.json"
 }
